@@ -266,15 +266,12 @@ def write_notebook(figures):
         if kind == "code":
             c.update(execution_count=None, outputs=[])
         cells.append(c)
-    add("# Completed numerical study: visual overview\n\nRun `scripts/run_complete_study.py` to test, verify and assemble saved analyses and figures. Charts come first; full numerical and audit tables follow. Seasons, cohorts, protocols and outcomes remain separate. Film review is excluded.\n\nExport: [seven-page figure PDF](../reports/figures/numerical_study/study_overview.pdf). Each chart is also saved as PNG and SVG.\n", "markdown")
+    add("# Cornerback Paradox: results\n\nSeven charts summarize the separate samples and outcomes. Key results and sample support follow; the full ledger preserves all methods and sensitivities. See `docs/methods.md` for definitions and limits.\n\nExport: [seven-page figure PDF](../reports/figures/numerical_study/study_overview.pdf). Each chart is also saved as PNG and SVG.\n", "markdown")
     add('''from pathlib import Path
-import json
 import pandas as pd
 from IPython.display import display, Image
 PROJECT = Path.cwd() if (Path.cwd()/"pyproject.toml").exists() else Path.cwd().parent
 OUT = PROJECT/"data/processed/numerical_study"
-manifest = json.loads((OUT/"manifest.json").read_text())
-display(pd.Series(manifest["status"]).to_frame("status"))
 ''')
     for figure in figures:
         add(f"## {figure['title']}\n\n{figure['note'].replace(chr(10), ' ')}\n", "markdown")
@@ -282,8 +279,8 @@ display(pd.Series(manifest["status"]).to_frame("status"))
         # Include previews even before a user starts a kernel or runs cells.
         cells[-1]["outputs"] = [{"output_type": "display_data", "metadata": {},
             "data": {"image/png": b64encode((PROJECT/figure["png"]).read_bytes()).decode("ascii")}}]
-    add("## Detailed tables and reproducibility checks\n\nThe key-results table is a navigation view. The full ledger retains all methods and sensitivities. `chart_data.csv` records the plotted values and their source rows.\n", "markdown")
-    for name in ["component_status.csv", "key_results.csv", "sample_support.csv", "independent_checks.csv", "result_catalog.csv", "all_results.csv"]:
+    add("## Key results and sample support\n\nThe key-results table is a navigation view. The complete ledger is in `data/processed/numerical_study/all_results.csv`; `chart_data.csv` records plotted values and source rows.\n", "markdown")
+    for name in ["key_results.csv", "sample_support.csv"]:
         add(f'print("{name}")\ndisplay(pd.read_csv(OUT/"{name}"))\n')
     notebook = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
@@ -325,14 +322,6 @@ def assemble(test_count):
     scope = json.loads((PROJECT/"data/processed/study_scope.json").read_text())
     if scope.get("film_review_required") is not False or current.get("assignment_final_test_scored") is not True:
         raise ValueError("Current quantitative scope or final assessment is incomplete")
-    components = [{"component": k, "status": v, "category": "completed_code"} for k, v in current["components"].items()]
-    components += [
-        {"component": "receiver_matchup_and_expanded_coverage_cohort", "status": "completed", "category": "completed_code"},
-        {"component": "2023_receiver_target_choice", "status": "completed_conditional_on_included_tracking", "category": "completed_code"},
-        {"component": "film_review", "status": "excluded_by_user", "category": "out_of_scope"},
-    ]
-    components += [{"component": k, "status": v, "category": "unsupported_inference_with_current_data"}
-                   for k, v in current["blocked_components"].items()]
     supporting = []
     for file in SUPPORTING_TABLES:
         relative = "data/processed/"+file
@@ -340,25 +329,21 @@ def assemble(test_count):
         supporting.append({"source_file": relative, "rows": len(table), "columns": json.dumps(list(table.columns))})
         source_paths.append(relative)
     exports = {"all_results.csv": ledger, "key_results.csv": keys, "sample_support.csv": support,
-        "component_status.csv": pd.DataFrame(components), "independent_checks.csv": checks,
-        "source_integrity.csv": integrity, "result_catalog.csv": pd.DataFrame(catalog),
-        "supporting_table_catalog.csv": pd.DataFrame(supporting)}
+        "independent_checks.csv": checks,
+        "source_integrity.csv": integrity, "result_catalog.csv": pd.DataFrame(catalog)}
     for name, frame in exports.items():
         frame.to_csv(OUTPUT/name, index=False)
     from study_figures import build as build_figures
     figure_overview = build_figures(OUTPUT)
     source_paths += figure_overview["source_files"]
     notebook = write_notebook(figure_overview["figures"])
-    manifest = {"status": {"feasible_quantitative_analyses": "completed",
-            "film_review_required": False, "tests_passed": test_count,
-            "inferential_tables": len(catalog), "result_rows": len(ledger),
+    manifest = {"status": {"inferential_tables": len(catalog), "result_rows": len(ledger),
             "supporting_source_tables": len(supporting),
             "overview_figures": len(figure_overview["figures"]),
             "independent_numeric_checks": len(checks), "verified_hash_records": len(integrity),
             "unique_verified_dependencies": integrity.dependency.nunique(),
             "new_model_fits_in_assembly": 0},
-        "limits": ["Completion refers to the feasible quantitative scope, not identification of every original thesis claim.",
-            "No pooled cross-season coefficient, causal QB-fault allocation, universal absence-of-effect claim or final true-ability ranking.",
+        "limits": ["No pooled cross-season coefficient, causal QB-fault allocation, universal absence-of-effect claim or final true-ability ranking.",
             "Repeated cohorts and alternative references are correlated analyses, not independent replications.",
             "Original period-normalized and later independent-period weighting protocols retain their different intervals.",
             "Intervals condition on source support and stated procedures; positive game weights cannot generate unseen INT events.",
@@ -372,7 +357,8 @@ def assemble(test_count):
         "figure_overview": figure_overview["figures"], "figure_pdf": figure_overview["pdf"],
         "archive": "reports/numerical_study.zip", "notebook": str(notebook.relative_to(PROJECT))}
     (OUTPUT/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
-    archive_paths = source_paths+dependencies+[str(p.relative_to(PROJECT)) for p in OUTPUT.iterdir() if p.is_file()]
+    archive_paths = source_paths+dependencies+[str((OUTPUT/name).relative_to(PROJECT))
+        for name in [*exports, "chart_data.csv", "figure_catalog.json", "manifest.json"]]
     archive_paths += ["data/processed/study_scope.json",
         "data/processed/assignment_final_validation_2022/frozen_protocol.json",
         "data/references/coverage_avoidance_sources.json"]

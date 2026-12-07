@@ -5,10 +5,10 @@ It does not relicense NFL, PFF, FTN, PFR, Next Gen Stats, Kaggle or nflverse
 datasets, provider annotations, third-party publications, or dependency packages.
 Their own notices and terms remain applicable.
 
-The public handoff includes code, aggregate study outputs, charts and source
+The repository includes code, aggregate study outputs, charts and source
 references. Raw tracking, provider tables, player-level source snapshots and
 computational checkpoints are excluded. Obtain input data separately through
-the source routes documented in [data acquisition](docs/data_acquisition.md).
+the source routes documented in [data sources](docs/data_sources.md).
 The original BDB dataset terms cannot be inferred from a mirror uploader's
 chosen license label.
 
@@ -21,7 +21,7 @@ chosen license label.
 | PFR defensive statistics, nflverse rosters and snaps | Separate 2024/2025 completion and INT-count-ratio comparisons |
 
 Original source links, collection details and caveats are retained in
-[data acquisition](docs/data_acquisition.md), [data provenance](docs/data_provenance.md)
+[data sources](docs/data_sources.md)
 and the study's saved source/hash records. Literature references are in
 [coverage_avoidance_sources.json](data/references/coverage_avoidance_sources.json).
 Aggregate outputs remain subject to relevant source attribution and terms;

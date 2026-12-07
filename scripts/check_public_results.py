@@ -1,4 +1,4 @@
-"""Verify the public numerical handoff using only the Python standard library.
+"""Verify the published numerical artifacts using only the Python standard library.
 
 This validates published bytes and result identities. Reproducing the estimates
 or checking the original input data requires the separate full local pipeline.

@@ -1,68 +1,72 @@
-# Reproduction modes
+# Reproducibility
 
-## Public artifact verification
+## Included artifacts
 
-`python3 scripts/check_public_results.py` needs only the Python standard library
-and files included in the public handoff. It checks exported artifact hashes,
-recorded analytical code, ledger identities and the seven embedded chart previews.
-It does not read or verify the original NFL/provider data and does not fit models.
+From the repository root:
 
-`uv run --locked python scripts/run_checks.py` adds the tests whose inputs are
-synthetic fixtures or temporary files. The ten tests in `test_season_data.py`
-use archived source records and are deliberately excluded in this mode. They are
-not silently marked as passed. The output reports the test count and mode.
+```bash
+python3 scripts/check_public_results.py
+```
 
-The public notebook reads only the included aggregate CSV/JSON files and chart
-images. Its image previews are also embedded for viewing without a running kernel.
+This standard-library check verifies exported hashes, analytical code fingerprints,
+result identities, agreement between key results and the full ledger, and the seven
+embedded notebook chart previews. It does not read source datasets or fit models.
 
-## Full local snapshot verification
+For the locked environment and tests:
 
-Run `.venv/bin/python -u scripts/run_complete_study.py` from the existing project
-workspace with the source data and saved checkpoints present. This includes all
-tests, original source fingerprints, weighted-calculation checks, independent
-recalculations, and the full numerical/figure export.
+```bash
+uv sync --locked --python 3.12
+uv run --locked python scripts/run_checks.py
+uv run --locked jupyter lab notebooks/15_complete_numerical_study.ipynb
+```
 
-Inputs include `data/raw/`, `data/staging/`, the earlier processed analysis
-checkpoints, and the frozen assignment model. The public repository intentionally
-does not contain these. Adding raw files to Git is not the setup procedure.
+The test runner uses synthetic fixtures and temporary files, then checks the
+published artifacts. Ten source-data integration tests in `test_season_data.py`
+are excluded in this mode, not reported as passed. CI runs the same command.
+The results notebook needs only the included aggregate tables and figures.
 
-Original fingerprints are retained. If an input, specification or numerical
-implementation changes, the workflow reports a mismatch rather than silently
-accepting an old fit. The final assignment candidate and protocol remain frozen.
+The complete result ledger preserves all methods and sensitivities, while
+`key_results.csv` is a selection for navigation. `chart_data.csv` records plotted
+values and source rows. Original numerical source fingerprints are retained;
+presentation-code fingerprints identify the current exporter.
 
-## Refitting and source preparation
+## Full archived snapshot
 
-`scripts/run_complete_study.py --recompute-supported` runs the existing
-`run_study.py` and `run_sample_extension.py` extensions with their unchanged
-settings before assembling results. This can be expensive. It requires the
-earlier source/preparation checkpoints; it is not a one-command raw-data downloader.
+The full workflow requires separately acquired raw data, staging and processed
+checkpoints, frozen fitted models, source metadata, and the original hashed protocol
+snapshots. These are not all distributed here. Historical planning documents and
+workbooks have been removed from this presentation repository; the archived
+full-data workspace retains them where source verification depends on their bytes.
 
-Earlier phases retain their original entry points:
+From that complete workspace:
 
-| Phase | Entry point |
+```bash
+.venv/bin/python -u scripts/run_complete_study.py
+```
+
+This runs the full test suite, verifies the original source/checkpoint fingerprints,
+checks saved predictions and weighted calculations, independently recalculates
+principal results and rebuilds the aggregate tables and figures. It verifies saved
+fits by default. It is not a one-command raw-data reproduction from this checkout.
+
+With the same archived inputs, `--recompute-supported` refits the supported extensions
+using their unchanged settings. It does not acquire missing inputs, reconstruct every
+historical pilot checkpoint or tune the frozen assignment model. Changed source,
+protocol or numerical implementation bytes invalidate the corresponding saved fit.
+
+## Preparation entry points
+
+| Task | Code |
 |---|---|
-| Provider source routes and identifiers | [Data acquisition](data_acquisition.md), [data provenance](data_provenance.md) |
-| Historical season source building | `scripts/build_data.py`, `scripts/collect_season.py` |
-| 2022 raw tracking and targeted pilot | `notebooks/preparation/2022_tracking_preparation.ipynb`, Notebook 03 |
-| Broader recorded assignments | `scripts/prepare_all_route_tracking.py`, Notebook 04 |
-| Early/later outcome proxies | `scripts/prepare_coverage_periods_2025.py`, `scripts/prepare_coverage_replication_2024.py` |
-| 2023 throw-context supplement | `scripts/prepare_interception_opportunities.py`, Notebook 07 |
-| Supported contextual and positioning extensions | `scripts/run_study.py`, Notebook 10 |
-| Receiver context and target choice | `scripts/run_sample_extension.py`, Notebook 12 |
-| Quantitative final assignment assessment | `scripts/run_quantitative_assignment.py`, Notebook 14 |
+| Season/provider snapshots | `scripts/build_data.py`, `scripts/collect_season.py`, `scripts/collect_context_data.py` |
+| 2022 targeted tracking preparation | `notebooks/preparation/2022_tracking_preparation.ipynb` |
+| Broader recorded assignments | `scripts/prepare_all_route_tracking.py` |
+| 2024/2025 outcome periods | `scripts/prepare_coverage_replication_2024.py`, `scripts/prepare_coverage_periods_2025.py` |
+| 2023 throw context | `scripts/prepare_interception_opportunities.py` |
+| Contextual and positioning extensions | `scripts/run_study.py` |
+| Receiver context and target choice | `scripts/run_sample_extension.py` |
+| Frozen assignment assessment | `scripts/assignment_final_validation.py` |
+| Aggregate tables, notebook and figures | `scripts/study_release.py`, `scripts/study_figures.py` |
 
-Historical source acquisition can depend on provider availability and terms.
-Competition edition names are not NFL season labels. A new source copy is not
-assumed to be byte-identical to the archived snapshot. Acquisition/preparation
-documents retain source-era details rather than claiming current source access.
-
-## Environment and CI
-
-Python 3.12 is the checked runtime. `pyproject.toml` and `uv.lock` define the locked
-environment; `environment.yml` is a legacy convenience file, not an equivalent
-locked installation. CI runs the public-checkout tests on Ubuntu using the lock.
-Its first hosted run still needs to be observed after the owner publishes a repo.
-
-The isolated public-copy check uses the already installed locked environment
-while withholding raw and staging data. It validates checkout portability, not
-a new network installation or independent raw-data replication.
+Source availability and terms are described in [data sources](data_sources.md).
+A successful artifact check is not independent replication of the study from raw data.

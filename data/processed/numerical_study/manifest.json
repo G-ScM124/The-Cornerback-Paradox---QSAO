@@ -1,8 +1,5 @@
 {
   "status": {
-    "feasible_quantitative_analyses": "completed",
-    "film_review_required": false,
-    "tests_passed": 138,
     "inferential_tables": 20,
     "result_rows": 1331,
     "supporting_source_tables": 26,
@@ -13,7 +10,6 @@
     "new_model_fits_in_assembly": 0
   },
   "limits": [
-    "Completion refers to the feasible quantitative scope, not identification of every original thesis claim.",
     "No pooled cross-season coefficient, causal QB-fault allocation, universal absence-of-effect claim or final true-ability ranking.",
     "Repeated cohorts and alternative references are correlated analyses, not independent replications.",
     "Original period-normalized and later independent-period weighting protocols retain their different intervals.",
@@ -127,19 +123,17 @@
     "data/processed/study_target_choice_2023/target_choice_results.csv": "e1b48fd8e8ed8e40f0525ebda3c2b77db75322e32ae77183275b1b69c518b807",
     "data/staging/assignment_movement_2022/movement_model.json": "b178a9a84702379792dce8d92ba07ab2ae5518cc399f2137e4cc6d7abc16b3f1",
     "data/staging/study_completion_2022/metadata.json": "ea2753596691bd8538806280def3a65dff8072b20d032943e5f0f782bffd0387",
-    "scripts/run_complete_study.py": "ea684f2d112d5aaf35cca268cb585f8b53fef2a179b77af07f077aefef8c6259",
+    "scripts/run_complete_study.py": "ae8d504bf31ed6ae653553fbf533767e819caa8cebfc20a9d9b9a096fffee1c4",
     "scripts/study_figures.py": "57b01e919d4e78d55c299d98d3cbd24897c298a1087700595da70f70a7968725",
-    "scripts/study_release.py": "010b17c7fea4fcae1a9db7fd9b24e17e62ed46bc32f0da37a0116aafb39bf99f"
+    "scripts/study_release.py": "79e3c44c0ade8ce9c828cae4d5f7c11488ade7c3c71cbeebee47791c07d8c38e"
   },
   "output_hashes": {
     "data/processed/numerical_study/all_results.csv": "a05574af5e347e2580eec9157ab6d3089e6f770b864d667b5270a2f501d85767",
     "data/processed/numerical_study/key_results.csv": "20fb42b0dc7248c725e7e83a58c4742136e2c1baa64ad12680e0a1b6a6013cde",
     "data/processed/numerical_study/sample_support.csv": "98ecc9bcc310463de216df32abae7761c6fed97dcf3a69d743fa438c9eec9bba",
-    "data/processed/numerical_study/component_status.csv": "a3cb4716e0d383f96c334661ce4cfe83ac0244c911ec51c3a258eab8e73cfa6f",
     "data/processed/numerical_study/independent_checks.csv": "b056c44d58a7baa03c90efa16ea0ddf69a54d6cc7103c0916f81db4fa6da2898",
     "data/processed/numerical_study/source_integrity.csv": "61d0bb4c1819f5cec00ce5f7ac9bd90a19d46fb945e495650d43c46a29b0b4c3",
     "data/processed/numerical_study/result_catalog.csv": "40b839a3d89379f1715f2abed85152d6a7fa3c448dd213b0a351ea7ba9a80426",
-    "data/processed/numerical_study/supporting_table_catalog.csv": "86e4a58f2857b025a29b3c6fd7bb2ddad198a9a2857e9e391aeadb876c12245b",
     "reports/figures/numerical_study/coverage_and_INT.png": "4e1d1b42e8513e14c5de598974a105b23617a33670a683c312d7d268bbf5d840",
     "reports/figures/numerical_study/coverage_and_INT.svg": "59a8e3c82a700e3266e5036ae9bfdbc2c94ba9aac9d29e7fda054e13d4365b1c",
     "reports/figures/numerical_study/INT_associations.png": "31eb91d44aa1f3be196553e27b5a4a602f96c43607d2dc603b343cc40bdabe7b",

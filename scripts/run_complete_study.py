@@ -1,12 +1,8 @@
-"""Test, audit and assemble every completed quantitative study branch.
+"""Test and assemble the study from the complete archived data workspace.
 
-    .venv/bin/python scripts/run_complete_study.py
-
-The default verifies saved estimates without refitting or opening the final set
-for a new model. --recompute-supported refits the existing supported extensions
-against local source snapshots, then reassembles. It never tunes the frozen
-assignment model, collects new data, runs film review or changes old cohorts.
-Historical pilot/season analyses retain their own reproduction entry points.
+The default checks saved fits. --recompute-supported refits the supported
+extensions with their existing settings before export. Historical pilot and
+season analyses retain their separate preparation entry points.
 """
 
 import argparse

@@ -1,4 +1,4 @@
-"""Checks that the numerical handoff cannot silently alter or merge evidence."""
+"""Checks that the results export cannot silently alter or merge evidence."""
 
 from hashlib import sha256
 import json

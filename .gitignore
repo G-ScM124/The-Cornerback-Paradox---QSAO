@@ -28,16 +28,14 @@ __pycache__/
 !/data/processed/numerical_study/all_results.csv
 !/data/processed/numerical_study/key_results.csv
 !/data/processed/numerical_study/sample_support.csv
-!/data/processed/numerical_study/component_status.csv
 !/data/processed/numerical_study/independent_checks.csv
 !/data/processed/numerical_study/source_integrity.csv
 !/data/processed/numerical_study/result_catalog.csv
-!/data/processed/numerical_study/supporting_table_catalog.csv
 !/data/processed/numerical_study/chart_data.csv
 !/data/processed/numerical_study/figure_catalog.json
 !/data/processed/numerical_study/manifest.json
 
-# Publish the current visual overview, not local archives or review packets.
+# Aggregate study figures
 /reports/*
 !/reports/figures/
 /reports/figures/*
@@ -47,4 +45,3 @@ __pycache__/
 !/reports/figures/numerical_study/*.svg
 !/reports/figures/numerical_study/study_overview.pdf
 /notebooks/archive/
-/notebooks/13_assignment_blind_review.ipynb

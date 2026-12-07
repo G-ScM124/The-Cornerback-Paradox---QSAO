@@ -11,7 +11,6 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 from check_public_results import check
-from prepare_github_handoff import public_files, public_bytes
 
 
 def fixture(root):
@@ -96,30 +95,6 @@ class PublicCheckoutTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside project"):
                 check(root)
 
-    def test_handoff_allowlist_excludes_source_datasets_and_archives(self):
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            for relative in ["data/raw/secret.csv", "data/staging/records.parquet", ".env",
-                             "notebooks/archive/old.ipynb", "notebooks/13_assignment_blind_review.ipynb"]:
-                p = root/relative
-                p.parent.mkdir(parents=True, exist_ok=True)
-                p.write_text("not public")
-            selected = public_files(root)
-            self.assertNotIn(".env", selected)
-            self.assertFalse(any(p.startswith(("data/raw/", "data/staging/", "notebooks/archive/")) for p in selected))
-            self.assertNotIn("notebooks/13_assignment_blind_review.ipynb", selected)
-
-    def test_historical_outputs_are_cleared_only_in_the_public_copy(self):
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            path = root/"historical.ipynb"
-            original = json.dumps({"cells": [{"cell_type": "code", "source": ["print(1)"],
-                "outputs": [{"output_type": "stream", "text": "1"}], "execution_count": 1}]})
-            path.write_text(original)
-            copy = json.loads(public_bytes(root, "historical.ipynb"))
-            self.assertEqual(copy["cells"][0]["outputs"], [])
-            self.assertIsNone(copy["cells"][0]["execution_count"])
-            self.assertEqual(path.read_text(), original)
 
 
 if __name__ == "__main__":

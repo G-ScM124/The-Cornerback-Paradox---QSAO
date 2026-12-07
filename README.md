@@ -2,52 +2,55 @@
 
 **Does interception rate identify strong cornerback coverage?**
 
-An exploratory quantitative NFL study comparing context-adjusted positioning
-with interception production, targeting, pass defenses and completion outcomes.
-The feasible analysis code is complete. Interpretation and publication review
-remain in progress; this is not a final ranking of coverage ability.
+An exploratory NFL study comparing context-adjusted cornerback positioning with
+interception production, targeting, pass defenses and completion outcomes.
 
-Start with [Notebook 15](notebooks/15_complete_numerical_study.ipynb), which opens
-with seven charts and then the detailed results. The [figure PDF](reports/figures/numerical_study/study_overview.pdf)
-and [key numerical results](data/processed/numerical_study/key_results.csv)
-are available without starting Python.
+In the samples examined, cornerbacks who allowed less separation relative to
+matchup expectations did not show a clear tendency to produce higher interception
+rates. The relationship was weak and uncertain; the available data do not establish
+which mechanisms explain it. This is a study of coverage proxies, not a ranking
+of the best cornerbacks.
+
+Start with the [results notebook](notebooks/15_complete_numerical_study.ipynb).
+Its seven charts are embedded for viewing without running Python. The
+[figure PDF](reports/figures/numerical_study/study_overview.pdf) and
+[key results](data/processed/numerical_study/key_results.csv) are also available separately.
 
 ![Interception associations with conditional uncertainty](reports/figures/numerical_study/INT_associations.png)
 
-## Study scope
+## Samples and findings
 
-| Branch | Data and role |
+| Sample | Measurement and role |
 |---|---|
-| 2022 weeks 1–9 | Recorded CB assignments and tracking; receiver/route/scheme/depth-adjusted separation |
-| 2022 expanded cohort | 119 coverage-qualified CBs, including the original 94; 53 assigned CB INTs |
+| 2022, weeks 1–9 | Assigned CB–receiver distance at release, adjusted for route, scheme, receiver depth and receiver context |
+| 2022 main / expanded cohorts | 94 / 119 CBs; the expanded cohort includes the original cohort |
 | 2023 | Separate throw-context and receiver target-choice supplements; no validated assigned-CB separation replication |
-| 2024 and 2025 | Separate early/late completion-outcome proxies; fixed 60- and 63-CB comparison cohorts |
-| Assignment validation | Frozen method checked against recorded labels on 5,447 cases across 42 reserved 2022 games |
+| 2024 / 2025 | Separate completion-outcome proxies, with fixed 60 / 63 CB comparison cohorts |
+| Assignment validation | Frozen method evaluated against recorded labels on 5,447 cases across 42 reserved 2022 games |
 
-The original 2022 positioning–INT correlation is −0.047, with a conditional
-95% interval of [−0.199, 0.169]. The expanded-cohort estimate is −0.027
-[−0.145, 0.128]. These imprecise associations do not establish a universal
-relationship or its absence. Coverage proxies, credited CB interceptions and
-all-defender throw outcomes remain distinct.
+The main 2022 adjusted-separation–INT-rate correlation is **−0.047**, with a
+conditional 95% interval of **[−0.199, 0.169]**. The expanded-cohort estimate is
+**−0.027 [−0.145, 0.128]**. These intervals allow relationships in either direction.
 
-The assignment model's 90.4% overall agreement falls to 37.5% in the recorded
-10+ yard band, with 5.91 yards mean absolute distance error. That result limits
-its use for an assigned-CB 2023 extension. Film review is outside this study.
-Predictive models and residuals do not establish causal CB or QB credit.
+Early adjusted separation has a negative association with later recorded pass-defense
+rate, offering some support for its positioning interpretation. Later completion
+percentage is less conclusive. Neither outcome validates a complete coverage grade.
 
-## Use a fresh public checkout
+The samples remain separate because the measures, attribution, denominators and
+observation windows differ. Combining them would not simply increase the sample
+for one common coverage measure. Repeated cohorts and alternative specifications
+also do not count as independent replications.
 
-The public handoff includes original code, aggregate results and current figures.
-It excludes raw datasets and computational checkpoints.
+## Run the checks
 
-To verify the published artifacts using the Python standard library:
+For artifact verification with the Python standard library:
 
 ```bash
 python3 scripts/check_public_results.py
 ```
 
-For the tests and notebook environment, install [uv](https://docs.astral.sh/uv/getting-started/installation/),
-then run these commands from the project root. They work in Bash or fish:
+For tests and the notebook environment, install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+and run from the repository root:
 
 ```bash
 uv sync --locked --python 3.12
@@ -55,54 +58,31 @@ uv run --locked python scripts/run_checks.py
 uv run --locked jupyter lab notebooks/15_complete_numerical_study.ipynb
 ```
 
-`run_checks.py` runs tests with synthetic fixtures and temporary files, then
-verifies published hashes, result identities, analytical code and notebook
-charts. Ten integration tests needing frozen 2025 source files are excluded
-from this public-checkout mode. CI uses the same command.
+These commands verify the included code, aggregate results and charts without
+source datasets. They do not reproduce the estimates from raw NFL/provider data.
+The notebook runs using the included outputs. See [reproducibility](docs/reproducibility.md)
+for the separate full-snapshot workflow.
 
-Notebook 15 can run from the included results alone. Other notebooks document
-earlier phases and usually require the local data workspace. The public handoff
-clears historical notebook outputs while preserving their code and the local originals.
+## Contents
 
-## Full local snapshot workflow
+- `notebooks/15_complete_numerical_study.ipynb`: charts, key results and sample support.
+- `data/processed/numerical_study/`: complete result ledger, chart values and verification records.
+- `reports/figures/numerical_study/`: seven PNG/SVG figures and a combined PDF.
+- `scripts/` and `tests/`: preparation, estimation, uncertainty and validation code.
+- `docs/`: [methods](docs/methods.md), [sources](docs/data_sources.md) and [reproducibility](docs/reproducibility.md).
 
-With the separately acquired source and checkpoint files already present:
+## Limits
 
-```bash
-.venv/bin/python -u scripts/run_complete_study.py
-```
+Separation measures positioning at a particular moment, not every aspect of coverage.
+Interceptions are sparse, and assignment labels and target selection limit attribution.
+The assignment model agrees with recorded labels in 90.4% of cases overall, but only
+37.5% in the recorded 10+ yard band, where mean absolute distance error is 5.91 yards.
+That limits its use for an assigned-CB 2023 extension. Predictive models do not assign
+causal CB or QB credit, and the results do not prove that coverage has no effect on
+interceptions or establish why a relationship is weak.
 
-This runs the complete test suite, checks original input/output fingerprints,
-independently recalculates principal results and rebuilds the numerical package
-and figures. It verifies saved fits by default. `--recompute-supported` refits
-supported extensions with unchanged settings; it does not acquire missing
-inputs or recreate every historical pilot checkpoint.
+## License and attribution
 
-The [reproduction guide](docs/reproducibility.md) distinguishes public artifact
-verification, local snapshot verification and refitting. It also points to the
-source acquisition and historical preparation paths. A successful public check
-does not mean the underlying study has been independently replicated from raw data.
-
-## Code and documentation
-
-- `scripts/`: preparation, estimation, uncertainty, validation, plotting and release code.
-- `tests/`: numerical, leakage, denominator, source-integrity and failure checks.
-- `notebooks/15_complete_numerical_study.ipynb`: current visual and numerical entry point.
-- `data/processed/numerical_study/`: aggregate results, manifests and chart source values.
-- `reports/figures/numerical_study/`: seven PNG/SVG figures and a seven-page PDF.
-- `docs/`: specifications, historical checkpoints and current reproduction instructions.
-
-See the [notebook guide](docs/notebook_guide.md) for the phase map and
-[publication checklist](docs/publication_readiness.md) for the remaining handoff steps.
-The [GitHub upload guide](docs/github_upload_guide.md) gives the exact first-upload
-steps, repository settings and commands for fish/Linux.
-Older result/specification documents are dated checkpoints; the current
-aggregate manifest and Notebook 15 take precedence for completion status.
-
-## License and source attribution
-
-Original software and documentation use the [MIT license](LICENSE), pending the
-owner's final publication review. Third-party datasets and dependencies retain
-their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md) and
-[data acquisition](docs/data_acquisition.md). No publishing or messaging action
-is performed by these commands.
+Original software and documentation use the [MIT license](LICENSE). Third-party
+datasets and dependencies retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md)
+and [data sources](docs/data_sources.md). Raw datasets and model checkpoints are not included.
