@@ -63,6 +63,7 @@ protocol or numerical implementation bytes invalidate the corresponding saved fi
 | Broader recorded assignments | `scripts/prepare_all_route_tracking.py` |
 | 2024/2025 outcome periods | `scripts/prepare_coverage_replication_2024.py`, `scripts/prepare_coverage_periods_2025.py` |
 | 2023 throw context | `scripts/prepare_interception_opportunities.py` |
+| Original cohort point calculations | `notebooks/analysis/` (requires the full archived inputs) |
 | Contextual and positioning extensions | `scripts/run_study.py` |
 | Receiver context and target choice | `scripts/run_sample_extension.py` |
 | Frozen assignment assessment | `scripts/assignment_final_validation.py` |

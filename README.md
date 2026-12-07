@@ -69,6 +69,7 @@ for the separate full-snapshot workflow.
 - `data/processed/numerical_study/`: complete result ledger, chart values and verification records.
 - `reports/figures/numerical_study/`: seven PNG/SVG figures and a combined PDF.
 - `scripts/` and `tests/`: preparation, estimation, uncertainty and validation code.
+- `notebooks/analysis/`: original point calculations requiring the archived data workspace.
 - `docs/`: [methods](docs/methods.md), [sources](docs/data_sources.md) and [reproducibility](docs/reproducibility.md).
 
 ## Limits
