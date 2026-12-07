@@ -1,0 +1,11 @@
+check,calculated,saved,passed
+Original 94-CB tracking association,-0.04723534330245787,-0.04723534330245799,True
+Expanded coverage-50 association,-0.026831337746562142,-0.026831337746562135,True
+2024 early-completion/later-INT association,-0.1650783473763801,-0.16507834737638005,True
+2025 early-completion/later-INT association,-0.19804556671034854,-0.19804556671034843,True
+2023 attempt count,18248.0,18248.0,True
+2023 all-defender INT count,430.0,430.0,True
+Final movement All primary_agreement_if_accepted,0.904315886134068,0.904315886134068,True
+Final movement All distance_MAE,0.5148449914601753,0.514844991460175,True
+Final movement 10+ primary_agreement_if_accepted,0.3745704467353952,0.3745704467353952,True
+Final movement 10+ distance_MAE,5.913740335694095,5.913740335694095,True

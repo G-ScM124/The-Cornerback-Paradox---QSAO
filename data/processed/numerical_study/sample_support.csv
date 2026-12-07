@@ -1,0 +1,12 @@
+branch,season,cohort,period,analysis_unit,units,recorded_assignments,assigned_targets,assigned_CB_INTs,all_credited_CB_INTs,overlap_note,source_targets,source_INTs,CBs_with_INT,actual_INTs_any_defender,games,receiver_candidates,accepted_cases
+tracking,2022,original_94,weeks_1_9,CB,94,15060.0,3652.0,49.0,64.0,Nested cohorts in the same window; do not add counts,,,,,,,
+tracking,2022,coverage_50,weeks_1_9,CB,119,16967.0,4051.0,53.0,71.0,Nested cohorts in the same window; do not add counts,,,,,,,
+outcome_proxy,2024,main,early,CB,60,,,,,Same players across periods; recurring players across seasons,2346.0,47.0,32.0,,,,
+outcome_proxy,2024,main,late,CB,60,,,,,Same players across periods; recurring players across seasons,2140.0,48.0,30.0,,,,
+outcome_proxy,2025,main,early,CB,63,,,,,Same players across periods; recurring players across seasons,2434.0,47.0,31.0,,,,
+outcome_proxy,2025,main,late,CB,63,,,,,Same players across periods; recurring players across seasons,2217.0,50.0,32.0,,,,
+throw_opportunities,2023,eligible_attempts,weeks_1_18,pass attempt; all defenders,18248,,,,,Different event definition from assigned-CB INT credit,,,,430.0,,,
+receiver_target_choice,2023,included_tracking_throws,early,throw choice set,7118,,,,,Subset of eligible attempts; included defenders are not verified assignments,,,,,136.0,32756.0,
+receiver_target_choice,2023,included_tracking_throws,late,throw choice set,6989,,,,,Subset of eligible attempts; included defenders are not verified assignments,,,,,136.0,31995.0,
+assignment_final,2022,All,weeks_7_9,recorded CB assignment,5447,,,,,Subset of 2022 research games; reserved for assignment-model evaluation,,,,,42.0,,5445.0
+assignment_final,2022,10+,weeks_7_9,recorded CB assignment,291,,,,,Subset of 2022 research games; reserved for assignment-model evaluation,,,,,42.0,,291.0

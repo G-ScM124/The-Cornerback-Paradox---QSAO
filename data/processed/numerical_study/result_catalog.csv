@@ -1,0 +1,21 @@
+branch,season,analysis_unit,source_file,rows,requested_draws,uncertainty_procedure
+tracking_original,2022,CB,data/processed/cb_route_comparison_uncertainty_2022.csv,6,1000,original period-normalized game weights; positioning reference refitted
+tracking_targeted_pilot,2022,CB,data/processed/cb_context_uncertainty_2022.csv,5,1000,targeted-pilot game weights; reference refitted
+tracking_validation,2022,CB,data/processed/cb_coverage_validation_uncertainty_2022.csv,4,1000,independent early/late game weights; early reference refitted
+outcome_proxy_2024,2024,CB,data/processed/cb_coverage_period_uncertainty_2024.csv,6,1000,independent early/late game weights; fixed 2024 cohort
+depth_sensitivity_2024,2024,CB,data/processed/cb_coverage_depth_sensitivity_2024.csv,3,1000,paired with 2024 main comparison; fixed cohort
+outcome_proxy_2025,2025,CB,data/processed/cb_coverage_period_uncertainty_2025.csv,6,1000,independent early/late game weights; fixed 2025 cohort
+depth_sensitivity_2025,2025,CB,data/processed/cb_coverage_depth_sensitivity_2025.csv,3,1000,paired with 2025 main comparison; fixed cohort
+throw_opportunities,2023,pass attempt; all defenders,data/processed/pooled_opportunity_uncertainty_2023.csv,3,1000,game weights conditional on observed attempts and charting
+positioning_extension,2022,CB,data/processed/study_completion_2022/positioning_associations.csv,76,1000,shared independent-period game weights; all positioning references refitted
+contextual_associations,2022,CB,data/processed/study_completion_2022/contextual_associations.csv,168,200,shared game weights; contextual coefficients refitted; fixed preprocessing/folds
+contextual_losses,2022,CB-target or recorded assignment; see task,data/processed/study_completion_2022/model_metrics.csv,140,200,shared game weights; contextual coefficients refitted; fixed preprocessing/folds
+contextual_loss_changes,2022,CB-target or recorded assignment; see task,data/processed/study_completion_2022/model_metrics_paired_model_contrasts.csv,22,200,paired model changes in shared refit draws
+contextual_association_changes,2022,CB,data/processed/study_completion_2022/contextual_associations_paired_model_contrasts.csv,30,200,paired model changes in shared refit draws
+positioning_sensitivities,2022,CB,data/processed/study_completion_2022/extended_positioning_associations.csv,132,200,shared game weights; alternative positioning models refitted
+positioning_sensitivity_losses,2022,recorded non-INT assignment,data/processed/study_completion_2022/extended_positioning_metrics.csv,45,200,shared game weights; alternative positioning models refitted
+targeting_bounds,2022,CB,data/processed/study_selection_2022/targeting_slope_bounds.csv,36,1000,marginal-rate identification bounds; shared game weights and positioning refits
+expanded_coverage_cohort,2022,CB,data/processed/study_receiver_context_2022/expanded_cohort_associations.csv,72,1000,shared independent-period game weights; full-window reference refitted
+receiver_target_choice,2023,included receiver choice set per throw,data/processed/study_target_choice_2023/target_choice_results.csv,14,200,early-fit/later-evaluation game weights; coefficients refitted
+assignment_final,2022,recorded CB assignment,data/processed/assignment_final_validation_2022/final_assignment_metrics.csv,540,1000,shared final-game weights; frozen assignment model; recorded labels
+assignment_final_changes,2022,recorded CB assignment,data/processed/assignment_final_validation_2022/paired_method_comparison.csv,20,1000,paired final-game weights; same denominator including abstentions

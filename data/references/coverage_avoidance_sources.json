@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {
+      "id": "kaye_mccreery_2021",
+      "authors": [
+        "Matt Kaye",
+        "Hugh McCreery"
+      ],
+      "title": "NFL Big Data Bowl 2021 submission: target deterrence and pass defense",
+      "url": "https://hjmbigdatabowl.github.io/bdb2021/articles/submission.html",
+      "kind": "Authors' competition research and code",
+      "season": 2018,
+      "supports": "A prior framework models receiver target probabilities and distinguishes positioning-related target changes from deterrence. It directly motivates evaluating untargeted opportunities.",
+      "does_not_establish": "Its nearest-defender credit heuristic is not independently verified responsibility. It does not establish a universal causal rule that a better CB receives fewer targets or validate our specific coverage measure."
+    },
+    {
+      "id": "pff_2024",
+      "authors": [
+        "PFF"
+      ],
+      "title": "Advanced Coverage Grade: How PFF's new metric highlights the NFL's best coverage players",
+      "url": "https://www.pff.com/news/nfl-advanced-coverage-grade",
+      "kind": "Provider methodology and internal empirical evaluation",
+      "supports": "PFF explains that stronger receiver assignments can bring more targets, and that targeted reps select a defender's worse coverage. Its all-coverage method accounts for assignment difficulty and incorporates untargeted plays.",
+      "does_not_establish": "Its proprietary charting and grades are not our public tracking distances. The article cannot supply missing responsibility labels or prove our own avoidance relationship."
+    },
+    {
+      "id": "hu_et_al_2023",
+      "authors": [
+        "Sarah Hu",
+        "Zach Bradlow",
+        "Zach Drapkin",
+        "Ryan Gross"
+      ],
+      "title": "Grading NFL Defenders in Coverage Using Player Tracking Data: A Target-Agnostic Evaluation Method for Cornerbacks & Wide Receivers",
+      "url": "https://analytics.wharton.upenn.edu/wp-content/uploads/2023/02/Grading-NFL-Defenders-in-Coverage-Using-Player-Tracking-Data.pdf",
+      "kind": "Authors' research presentation",
+      "supports": "Target-agnostic route evaluation and separate receiver/CB ratings provide precedent for evaluating matchups beyond raw separation or targeted outcomes.",
+      "does_not_establish": "The presentation is not a causal estimate of target avoidance or a validation of our responsibility labels."
+    },
+    {
+      "id": "song_et_al_2026",
+      "authors": [
+        "Kevin Song",
+        "Evan Diewald",
+        "Ornob Siddiquee",
+        "Chris Boomhower",
+        "Keegan Abdoo",
+        "Mike Band",
+        "Amy Lee"
+      ],
+      "title": "Decoding Defensive Coverage Responsibilities in American Football Using Factorized Attention Based Transformer Models",
+      "url": "https://arxiv.org/abs/2603.25901",
+      "kind": "NFL/AWS research preprint",
+      "supports": "Responsibility inference uses multi-agent trajectories and separately annotated matchups, assignments, and target defenders.",
+      "does_not_establish": "Its 2020\u20132024 NGS/PFF training and testing sources are not established as freely accessible project data. Its reported accuracy does not validate our model."
+    }
+  ],
+  "claim_boundary": "Literature motivates the avoidance mechanism; external findings are not substituted for an unidentified effect in our CB sample.",
+  "candidate_sources_not_added": [
+    {
+      "url": "https://github.com/shaque32/RavensBeyondReceivingYards",
+      "reason": "README describes closest-CB mean-distance matchups and inferred man coverage. This is not a new independently charted matchup season."
+    }
+  ]
+}

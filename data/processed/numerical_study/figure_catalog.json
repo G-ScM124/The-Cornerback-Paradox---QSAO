@@ -1,0 +1,51 @@
+[
+  {
+    "id": "coverage_and_INT",
+    "title": "2022 positioning and interception rates",
+    "note": "Each dot is one CB; no players were removed for their results. Rates are conditional on recorded target assignments.\nThe cohorts overlap. This is a descriptive comparison, not a causal effect or a complete coverage grade.",
+    "png": "reports/figures/numerical_study/coverage_and_INT.png",
+    "svg": "reports/figures/numerical_study/coverage_and_INT.svg"
+  },
+  {
+    "id": "INT_associations",
+    "title": "Interception associations and their uncertainty",
+    "note": "Dots show estimates; lines show the source analysis's conditional 95% intervals. Zero is marked by the dashed line.\nPanels use different coverage proxies and periods. Cohorts and sensitivities overlap; no cross-season coefficient is pooled.",
+    "png": "reports/figures/numerical_study/INT_associations.png",
+    "svg": "reports/figures/numerical_study/INT_associations.svg"
+  },
+  {
+    "id": "positioning_validation",
+    "title": "How much support does the positioning measure have?",
+    "note": "Lines show conditional 95% intervals. Broader-assignment positioning has higher observed period consistency.\nPD credit and completion outcomes are incomplete validation measures; consistency does not establish latent coverage ability.",
+    "png": "reports/figures/numerical_study/positioning_validation.png",
+    "svg": "reports/figures/numerical_study/positioning_validation.svg"
+  },
+  {
+    "id": "sample_support",
+    "title": "More CBs add only a few interception events",
+    "note": "Both cohorts use 2022 weeks 1\u20139. The expanded cohort requires at least 50 measured non-INT recorded assignments.\nOriginal 94 CBs are retained within the 119-CB cohort. These counts overlap and must not be added together.",
+    "png": "reports/figures/numerical_study/sample_support.png",
+    "svg": "reports/figures/numerical_study/sample_support.svg"
+  },
+  {
+    "id": "target_choice",
+    "title": "2023 openness helps predict the selected receiver",
+    "note": "Fits use earlier games and evaluation uses later games. Lines show conditional 95% game-weight refit intervals.\nOpenness uses the nearest included defender. This receiver-level result does not identify CB responsibility or a causal avoidance effect.",
+    "png": "reports/figures/numerical_study/target_choice.png",
+    "svg": "reports/figures/numerical_study/target_choice.svg"
+  },
+  {
+    "id": "context_losses",
+    "title": "Does the offensive and situational context model improve predictions?",
+    "note": "Left of zero means lower held-out loss than the pooled reference. Lines show conditional 95% paired refit intervals.\nPanels use different outcomes and loss units. Predictive improvement does not allocate causal credit to a CB or QB.",
+    "png": "reports/figures/numerical_study/context_losses.png",
+    "svg": "reports/figures/numerical_study/context_losses.svg"
+  },
+  {
+    "id": "assignment_validation",
+    "title": "Assignment quality deteriorates at large recorded distances",
+    "note": "Frozen methods on 5,447 retained cases across 42 reserved games. Intervals condition on the fixed fit and recorded labels.\nAcceptance and conditional agreement must be read together. Agreement with provider labels is not independently verified responsibility.",
+    "png": "reports/figures/numerical_study/assignment_validation.png",
+    "svg": "reports/figures/numerical_study/assignment_validation.svg"
+  }
+]
